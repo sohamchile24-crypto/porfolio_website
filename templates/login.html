@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p>Log in to access your dashboard.</p>
+        
+        <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary btn-full">Login</button>
+        </form>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    let valid = true;
+    document.querySelectorAll('.field-error').forEach(el => el.remove());
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    if(email.value.trim().length === 0) {
+        showError(email, 'Email cannot be empty.');
+        valid = false;
+    }
+    if(password.value.trim().length === 0) {
+        showError(password, 'Password cannot be empty.');
+        valid = false;
+    }
+
+    if(!valid) e.preventDefault();
+});
+
+function showError(input, message) {
+    input.classList.add('invalid');
+    const err = document.createElement('span');
+    err.className = 'field-error';
+    err.innerText = message;
+    input.parentNode.appendChild(err);
+}
+</script>
+{% endblock %}

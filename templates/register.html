@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create an Account</h2>
+        <p>Join us to start managing your projects.</p>
+        
+        <form method="POST" action="{{ url_for('register') }}" class="auth-form" id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary btn-full">Register</button>
+        </form>
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Log in here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    let valid = true;
+    document.querySelectorAll('.field-error').forEach(el => el.remove());
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    if(name.value.trim().length < 2) {
+        showError(name, 'Name must be at least 2 characters.');
+        valid = false;
+    }
+    if(!email.value.includes('@')) {
+        showError(email, 'Please enter a valid email containing "@".');
+        valid = false;
+    }
+    if(password.value.length < 6) {
+        showError(password, 'Password must be at least 6 characters.');
+        valid = false;
+    }
+
+    if(!valid) e.preventDefault();
+});
+
+function showError(input, message) {
+    input.classList.add('invalid');
+    const err = document.createElement('span');
+    err.className = 'field-error';
+    err.innerText = message;
+    input.parentNode.appendChild(err);
+}
+</script>
+{% endblock %}

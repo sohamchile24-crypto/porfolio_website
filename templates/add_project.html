@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card project-form-card">
+        <h2>Add New Project</h2>
+        <p>Share details about your latest work.</p>
+        
+        <form method="POST" action="{{ url_for('add_project') }}" class="auth-form" id="addProjectForm" novalidate>
+            <div class="form-group">
+                <label for="title">Project Title</label>
+                <input type="text" id="title" name="title" required placeholder="e.g. AI Email Responder">
+            </div>
+            <div class="form-group">
+                <label for="description">Project Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Briefly describe what you built..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="tags">Tech Stack / Tags</label>
+                <input type="text" id="tags" name="tags" placeholder="Python, Flask, SQLite">
+            </div>
+            <div class="form-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">Save Project</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('addProjectForm').addEventListener('submit', function(e) {
+    let valid = true;
+    document.querySelectorAll('.field-error').forEach(el => el.remove());
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+
+    const title = document.getElementById('title');
+    const desc = document.getElementById('description');
+
+    if(title.value.trim().length < 3) {
+        showError(title, 'Title must be at least 3 characters.');
+        valid = false;
+    }
+    if(desc.value.trim().length < 10) {
+        showError(desc, 'Description must be at least 10 characters.');
+        valid = false;
+    }
+
+    if(!valid) e.preventDefault();
+});
+
+function showError(input, message) {
+    input.classList.add('invalid');
+    const err = document.createElement('span');
+    err.className = 'field-error';
+    err.innerText = message;
+    input.parentNode.appendChild(err);
+}
+</script>
+{% endblock %}

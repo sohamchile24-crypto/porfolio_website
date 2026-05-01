@@ -1,0 +1,48 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+<div class="dashboard-header">
+    <div class="dashboard-title">
+        <h2>Welcome, {{ user_name }}</h2>
+        <p>Manage your portfolio projects below.</p>
+    </div>
+    <a href="{{ url_for('add_project') }}" class="btn-primary">+ Add Project</a>
+</div>
+
+{% if projects %}
+<div class="projects-grid">
+    {% for project in projects %}
+    <div class="project-card">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        
+        {% if project.tags %}
+        <div style="margin-top: 0.5rem;">
+            {% for tag in project.tags.split(',') %}
+                {% if tag.strip() %}
+                    <span class="skill-badge">{{ tag.strip() }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="project-actions">
+            <a href="{{ url_for('edit_project', project_id=project.id) }}" class="btn-small btn-outline-gold">Edit</a>
+            <form method="POST" action="{{ url_for('delete_project', project_id=project.id) }}" style="display:inline;" onsubmit="return confirm('Delete this project?');">
+                <button type="submit" class="btn-small btn-outline-red">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📁</div>
+    <h3>No projects yet</h3>
+    <p>You haven't added any projects to your portfolio. Get started by adding your first one!</p>
+    <a href="{{ url_for('add_project') }}" class="btn-primary">Add Your First Project</a>
+</div>
+{% endif %}
+</div>
+{% endblock %}

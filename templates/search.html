@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="search-container">
+<div class="dashboard-header">
+    <div class="dashboard-title">
+        <h2>Search Results</h2>
+        <p>Showing results for: <strong style="color: var(--primary-color);">"{{ query }}"</strong></p>
+    </div>
+</div>
+
+{% if projects %}
+<div class="search-results-grid">
+    {% for project in projects %}
+    <div class="project-card">
+        <h3><a href="{{ url_for('public_profile', user_id=project.user_id) }}" style="color: inherit;">{{ project.title }}</a></h3>
+        <p style="font-size: 0.85rem; color: var(--primary-color); margin-bottom: 0.5rem;">by {{ project.user_name }}</p>
+        <p>{{ project.description }}</p>
+        
+        {% if project.tags %}
+        <div style="margin-top: 0.5rem;">
+            {% for tag in project.tags.split(',') %}
+                {% if tag.strip() %}
+                    <span class="skill-badge">{{ tag.strip() }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h3>No results found</h3>
+    <p>Try searching for different keywords or tags.</p>
+</div>
+{% endif %}
+</div>
+{% endblock %}
